@@ -702,6 +702,12 @@ em{
   .reward-grid{
     grid-template-columns:minmax(0,1fr)
   }
+  .reward-card{
+    width:100%;
+    min-width:0;
+    min-height:clamp(280px,75vw,360px);
+    overflow-wrap:anywhere
+  }
   .reward-card p:not(.reward-note) br{
     display:none
   }
