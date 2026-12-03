@@ -125,6 +125,32 @@ if ('IntersectionObserver' in window && !reduceMotion.matches) {
   });
 }
 
+const taxRate = document.querySelector('.tax-rate-value');
+if (taxRate && 'IntersectionObserver' in window && !reduceMotion.matches) {
+  const taxRateObserver = new IntersectionObserver(([entry]) => {
+    if (!entry.isIntersecting) return;
+    taxRateObserver.disconnect();
+    if (reduceMotion.matches) return;
+
+    const track = taxRate.querySelector('.tax-rate-track');
+    const finalNumber = Number(track.textContent);
+    const numbers = document.createDocumentFragment();
+    for (let number = 1; number <= finalNumber; number++) {
+      const row = document.createElement('span');
+      row.textContent = number;
+      numbers.append(row);
+    }
+    track.replaceChildren(numbers);
+    taxRate.classList.add('is-rolling');
+  });
+  taxRateObserver.observe(taxRate);
+  reduceMotion.addEventListener('change', event => {
+    if (!event.matches) return;
+    taxRateObserver.disconnect();
+    taxRate.classList.remove('is-rolling');
+  });
+}
+
 // Typewriter timings follow Kokonut UI's Typing Text (MIT).
 const checkList = document.querySelector('.check-list');
 if (checkList && 'IntersectionObserver' in window && !reduceMotion.matches) {

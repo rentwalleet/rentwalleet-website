@@ -877,6 +877,7 @@ em{
 }
 .tax-number{
   position:relative;
+  container-type:inline-size;
   min-width:0;
   padding:clamp(22px,2vw,26px) clamp(20px,4.2vw,54px);
   border:2px dashed #f9c5ad;
@@ -901,18 +902,71 @@ em{
 }
 .tax-rate{
   display:flex;
-  align-items:flex-end;
+  align-items:baseline;
   gap:8px;
-  font-size:clamp(34px,4.2vw,54px);
+  font-size:clamp(42px,34cqi,134px);
   line-height:1
 }
-.tax-rate span{
+.tax-rate-max{
   flex:none;
-  margin-bottom:.22em
+  font-size:.43em
 }
-.tax-rate img{
-  width:clamp(152px,21vw,270px);
-  min-width:0
+.tax-rate-value{
+  --roll-duration:1.55s;
+  --roll-row:1.15em;
+  position:relative;
+  display:inline-flex;
+  align-items:baseline;
+  gap:.035em;
+  font-weight:850;
+  text-shadow:.025em .035em 0 #ffc6aa,.055em .065em .06em #3e201d90
+}
+.tax-rate-window{
+  display:block;
+  inline-size:2ch;
+  block-size:var(--roll-row);
+  overflow:hidden;
+  font-variant-numeric:tabular-nums;
+  line-height:var(--roll-row);
+  text-align:right
+}
+.tax-rate-track{
+  display:block;
+  transform:translateY(calc(-100% + var(--roll-row)))
+}
+.tax-rate-track>span{
+  display:block;
+  block-size:var(--roll-row)
+}
+.tax-rate-percent{
+  font-size:.68em
+}
+@media(prefers-reduced-motion:no-preference){
+  .tax-rate-value.is-rolling .tax-rate-track{
+    animation:tax-rate-roll var(--roll-duration) cubic-bezier(.24,.55,.33,1) both
+  }
+  .tax-rate-value.is-rolling::after{
+    content:'';
+    position:absolute;
+    top:24%;
+    left:61%;
+    width:.68em;
+    aspect-ratio:1;
+    pointer-events:none;
+    background:
+      radial-gradient(circle,#fff 0%,#fff4dc 7%,#ffcc9d65 22%,transparent 53%),
+      linear-gradient(90deg,transparent,#fff 50%,transparent) center / 100% 1.5px no-repeat,
+      linear-gradient(transparent,#fff 50%,transparent) center / 1.5px 100% no-repeat;
+    animation:tax-rate-shine .72s ease-out var(--roll-duration) both
+  }
+  @keyframes tax-rate-roll{
+    from{transform:translateY(0)}
+    to{transform:translateY(calc(-100% + var(--roll-row)))}
+  }
+  @keyframes tax-rate-shine{
+    0%,100%{opacity:0;transform:translate(-50%,-50%) rotate(35deg) scale(.3)}
+    28%{opacity:1;transform:translate(-50%,-50%) rotate(45deg) scale(1)}
+  }
 }
 .tax-number p{
   font-size:13px;
@@ -2015,9 +2069,6 @@ dialog .fine-print{
   .tax-layout{
     grid-template-columns:1fr;
     gap:44px
-  }
-  .tax-rate img{
-    width:clamp(152px,54vw,260px)
   }
   .steps{
     grid-template-columns:1fr;
