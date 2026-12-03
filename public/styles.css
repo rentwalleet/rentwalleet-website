@@ -2202,7 +2202,48 @@ dialog .fine-print{
 .brand-banner-copy{position:absolute;left:12%;top:22%;z-index:1}
 .brand-banner-copy h1{margin:0;color:#fff;font-size:4.16cqw;font-weight:800;line-height:1.12;letter-spacing:-.045em;text-shadow:0 7px 7px #85452a26}
 .brand-banner-copy p{margin-top:2.25cqw;color:#963813;font-size:1.75cqw;font-weight:650;line-height:1.4;letter-spacing:-.035em}
-.brand-banner-accent{position:absolute;width:4.87cqw;height:auto;left:14.2cqw;top:-3cqw}
+.brand-banner-lead{
+  position:relative;
+  display:inline-block
+}
+.brand-banner-accent{
+  position:absolute;
+  top:-.8em;
+  left:calc(100% + .16em);
+  width:1.1em;
+  height:1em;
+  pointer-events:none
+}
+.brand-banner-accent>span{
+  position:absolute;
+  border-radius:.025em;
+  background:#fff;
+  transform:rotate(var(--accent-angle))
+}
+.brand-banner-accent>span:nth-child(1){
+  top:0;
+  left:8%;
+  width:.17em;
+  height:.37em;
+  --accent-angle:6deg;
+  --accent-delay:.24s
+}
+.brand-banner-accent>span:nth-child(2){
+  top:1%;
+  left:53%;
+  width:.24em;
+  height:.61em;
+  --accent-angle:56deg;
+  --accent-delay:.37s
+}
+.brand-banner-accent>span:nth-child(3){
+  top:52%;
+  left:68%;
+  width:.18em;
+  height:.38em;
+  --accent-angle:76deg;
+  --accent-delay:.5s
+}
 .brand-banner-visual{position:absolute;right:9%;bottom:0;width:36.69%;height:auto}
 .brand-banner-downloads{position:absolute;left:11.6%;bottom:10.8%;display:flex;gap:1.3cqw;z-index:2}
 .brand-store-button{display:flex;align-items:center;justify-content:center;width:14.46cqw;height:4.1cqw;border-radius:100px;background:#fff;transition:box-shadow .2s}
@@ -2217,10 +2258,42 @@ dialog .fine-print{
   .brand-banner-copy{left:8%;top:8%}
   .brand-banner-copy h1{font-size:clamp(30px,8.2vw,46px)}
   .brand-banner-copy p{margin-top:20px;font-size:clamp(15px,3.8vw,19px)}
-  .brand-banner-accent{width:45px;left:145px;top:-30px}
   .brand-banner-downloads{left:8%;right:8%;top:40%;bottom:auto;gap:12px}
-  .brand-store-button{width:50%;height:48px}
+  .brand-store-button{flex:1;min-width:0;height:48px}
   .brand-banner-visual{left:50%;right:auto;transform:translateX(-50%);width:auto;height:49%;max-width:90%;object-fit:contain;object-position:center bottom}
+}
+
+/* Jello-vertical from Animista (FreeBSD license): https://animista.net/license */
+@media(prefers-reduced-motion:no-preference){
+  .hero-brand-slide.is-active .brand-banner-accent>span{
+    animation:brand-accent-spring .64s ease-out var(--accent-delay) both
+  }
+  .hero-brand-slide.is-active .brand-banner-downloads{
+    gap:3.8cqw
+  }
+  .hero-brand-slide.is-active .brand-store-button{
+    animation:jello-vertical .9s .5s both
+  }
+  @keyframes brand-accent-spring{
+    0%{opacity:0;translate:0 .48em;scale:.45}
+    55%{opacity:1;translate:0 -.1em;scale:1.13}
+    75%{translate:0 .045em;scale:.95}
+    90%{translate:0 -.018em;scale:1.02}
+    100%{opacity:1;translate:0 0;scale:1}
+  }
+  @keyframes jello-vertical{
+    0%,100%{transform:scale3d(1,1,1)}
+    30%{transform:scale3d(.75,1.25,1)}
+    40%{transform:scale3d(1.25,.75,1)}
+    50%{transform:scale3d(.85,1.15,1)}
+    65%{transform:scale3d(1.05,.95,1)}
+    75%{transform:scale3d(.95,1.05,1)}
+  }
+}
+@media(max-width:600px) and (prefers-reduced-motion:no-preference){
+  .hero-brand-slide.is-active .brand-banner-downloads{
+    gap:12%
+  }
 }
 
 /* Draw the FAQ plus with CSS so its appearance is consistent across devices. */
