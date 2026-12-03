@@ -115,6 +115,34 @@ if ('IntersectionObserver' in window && !reduceMotion.matches) {
     });
   }, { threshold: 0, rootMargin: '0px 0px -24px 0px' });
   targets.forEach(element => {
+    if (element.classList.contains('check-list')) {
+      let rowStart = 0;
+      for (const row of element.children) {
+        const text = row.textContent.trim();
+        const accessibleText = document.createElement('span');
+        accessibleText.className = 'check-list-accessible-text';
+        accessibleText.textContent = text;
+
+        const animatedText = document.createElement('span');
+        animatedText.className = 'check-list-typing';
+        animatedText.setAttribute('aria-hidden', 'true');
+        row.style.setProperty('--check-delay', rowStart + 'ms');
+        let characterStart = rowStart + 260;
+        for (const character of text) {
+          if (character === ' ') {
+            animatedText.append(character);
+          } else {
+            const glyph = document.createElement('span');
+            glyph.textContent = character;
+            glyph.style.setProperty('--character-delay', characterStart + 'ms');
+            animatedText.append(glyph);
+          }
+          characterStart += 32;
+        }
+        row.replaceChildren(accessibleText, animatedText);
+        rowStart = characterStart + 90;
+      }
+    }
     element.classList.add('scroll-fade');
     revealObserver.observe(element);
   });
