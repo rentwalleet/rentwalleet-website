@@ -522,40 +522,36 @@ em{
   font-weight:650
 }
 .check-list li{
-  position:relative;
-  padding-left:34px
+  display:grid;
+  grid-template-columns:25px minmax(0,1fr);
+  column-gap:9px;
+  align-items:start;
+  line-height:1.35
 }
 .check-list li::before{
   content:'';
-  position:absolute;
-  top:.3em;
-  left:0;
+  grid-area:1 / 1;
   width:25px;
-  aspect-ratio:39 / 28;
+  height:18px;
+  margin-top:calc((1.35em - 18px) / 2);
   background:url('/assets/check.png') center / contain no-repeat
 }
-.check-list-accessible-text{
-  position:absolute;
-  width:1px;
-  height:1px;
-  overflow:hidden;
-  clip-path:inset(50%);
-  white-space:nowrap
+.check-list-text,
+.check-list-typing{
+  grid-area:1 / 2;
+  min-width:0
 }
 @media(prefers-reduced-motion:no-preference){
-  .check-list.is-visible li::before{
-    animation:check-list-rise .24s ease-out var(--check-delay,0ms) both
+  .check-list.is-typing .check-list-text,
+  .check-list.is-typing li::before{
+    opacity:0
   }
-  .check-list.is-visible .check-list-typing>span{
-    animation:check-list-type 1ms step-end var(--character-delay) both
+  .check-list.is-typing li.is-typing-row::before{
+    animation:check-list-rise .18s ease-out both
   }
   @keyframes check-list-rise{
-    from{opacity:0;transform:translateY(8px)}
+    from{opacity:0;transform:translateY(6px)}
     to{opacity:1;transform:translateY(0)}
-  }
-  @keyframes check-list-type{
-    from{opacity:0}
-    to{opacity:1}
   }
 }
 

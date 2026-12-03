@@ -97,7 +97,7 @@ new IntersectionObserver(entries => { inView = entries[0].isIntersecting; syncTi
 
 // Reveal below-banner content once; the company footer is outside main.
 if ('IntersectionObserver' in window && !reduceMotion.matches) {
-  const selector = 'h2, h3, p, ul, a, article, details, .card-scene, .app-stage, .tax-number, .benefit-strip > div, .feature-rows > div, .download-art';
+  const selector = 'h2, h3, p, ul:not(.check-list), a, article, details, .card-scene, .app-stage, .tax-number, .benefit-strip > div, .feature-rows > div, .download-art';
   const candidates = [...document.querySelectorAll('main section:not(.hero)')]
     .flatMap(section => [...section.querySelectorAll(selector)]);
   const candidateSet = new Set(candidates);
@@ -115,34 +115,6 @@ if ('IntersectionObserver' in window && !reduceMotion.matches) {
     });
   }, { threshold: 0, rootMargin: '0px 0px -24px 0px' });
   targets.forEach(element => {
-    if (element.classList.contains('check-list')) {
-      let rowStart = 0;
-      for (const row of element.children) {
-        const text = row.textContent.trim();
-        const accessibleText = document.createElement('span');
-        accessibleText.className = 'check-list-accessible-text';
-        accessibleText.textContent = text;
-
-        const animatedText = document.createElement('span');
-        animatedText.className = 'check-list-typing';
-        animatedText.setAttribute('aria-hidden', 'true');
-        row.style.setProperty('--check-delay', rowStart + 'ms');
-        let characterStart = rowStart + 260;
-        for (const character of text) {
-          if (character === ' ') {
-            animatedText.append(character);
-          } else {
-            const glyph = document.createElement('span');
-            glyph.textContent = character;
-            glyph.style.setProperty('--character-delay', characterStart + 'ms');
-            animatedText.append(glyph);
-          }
-          characterStart += 32;
-        }
-        row.replaceChildren(accessibleText, animatedText);
-        rowStart = characterStart + 90;
-      }
-    }
     element.classList.add('scroll-fade');
     revealObserver.observe(element);
   });
@@ -151,6 +123,60 @@ if ('IntersectionObserver' in window && !reduceMotion.matches) {
     targets.forEach(element => element.classList.add('is-visible'));
     revealObserver.disconnect();
   });
+}
+
+// Typewriter timings follow Kokonut UI's Typing Text (MIT).
+const checkList = document.querySelector('.check-list');
+if (checkList && 'IntersectionObserver' in window && !reduceMotion.matches) {
+  const typingInterval = 50;
+  const startDelay = 200;
+  let nextRowStart = 0;
+  const rows = [...checkList.querySelectorAll('li')].map(row => {
+    const letters = Array.from(row.querySelector('.check-list-text').textContent);
+    const typed = document.createElement('span');
+    typed.className = 'check-list-typing';
+    typed.setAttribute('aria-hidden', 'true');
+    row.append(typed);
+
+    const start = nextRowStart;
+    nextRowStart += startDelay + letters.length * typingInterval + 100;
+    return { row, letters, typed, start };
+  });
+  let frame;
+  function finishTyping() {
+    observer.disconnect();
+    cancelAnimationFrame(frame);
+    reduceMotion.removeEventListener('change', finishTyping);
+    checkList.classList.remove('is-typing');
+    for (const { row, typed } of rows) {
+      row.classList.remove('is-typing-row');
+      typed.remove();
+    }
+  }
+
+  const observer = new IntersectionObserver(([entry]) => {
+    if (entry.intersectionRatio < .65) return;
+    observer.disconnect();
+
+    let startedAt;
+    function type(time) {
+      startedAt ??= time;
+      const elapsed = time - startedAt;
+      for (const { row, letters, typed, start } of rows) {
+        if (elapsed < start) break;
+        row.classList.add('is-typing-row');
+        const count = Math.floor((elapsed - start - startDelay) / typingInterval) + 1;
+        const text = letters.slice(0, Math.max(0, count)).join('');
+        if (typed.textContent !== text) typed.textContent = text;
+      }
+      if (elapsed < nextRowStart) frame = requestAnimationFrame(type);
+      else finishTyping();
+    }
+    frame = requestAnimationFrame(type);
+  }, { threshold: .65 });
+  checkList.classList.add('is-typing');
+  observer.observe(checkList);
+  reduceMotion.addEventListener('change', finishTyping);
 }
 
 // The button and its contents use separate springs for the magnetic effect.
