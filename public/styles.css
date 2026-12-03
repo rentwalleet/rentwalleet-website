@@ -1704,21 +1704,6 @@ dialog .fine-print{
 .social-links a:hover{
   background:var(--footer-social-hover)
 }
-.faq-site .download-section,.faq-site .site-footer{
-  background:transparent
-}
-.faq-site .store-button{
-  box-shadow:0 0 0 1px #71402d38
-}
-.faq-site .download-spark{
-  color:#bb5a3b
-}
-.faq-site .site-footer{
-  --footer-ink:#34302e;
-  --footer-logo-invert:0%;
-  --footer-social-hover:#ffe7dc;
-  border-top:1px solid #71402d38
-}
 @media(min-width:1600px){
   .hero-grid{
     min-height:820px
