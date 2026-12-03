@@ -30,8 +30,8 @@
   <link rel="icon" href="/assets/favicon-001.png" type="image/png">
   <link rel="apple-touch-icon" href="/assets/app-icon.png">
   <link rel="preload" href="/assets/PretendardVariable.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/styles.css?v=1ee237a62a19">
-  <script src="/app.js" defer></script>
+  <link rel="stylesheet" href="/styles.css?v=b57cabf44327">
+  <script src="/app.js?v=6971cf37028b" defer></script>
   <script type="application/ld+json">
   {"@context":"https://schema.org","@type":"Organization","name":"주식회사 월리트","alternateName":"임대리","url":"https://rentwalleet.com/","logo":"https://rentwalleet.com/assets/brand-logo.png","email":"help@rentwalleet.com","telephone":"02-3482-2085","address":{"@type":"PostalAddress","streetAddress":"벌말로102번길 49, 208-1호 (관양동, 안양스마트베이2)","addressLocality":"안양시 동안구","addressRegion":"경기도","addressCountry":"KR"}}
   </script>
@@ -307,17 +307,25 @@
           <h2>다음 월세부터<br>임대리</h2>
           <p>카드결제부터 리워드까지<br>당신의 월세 생활에 새로운 선택</p>
           <div class="store-buttons">
-            <a class="button store-button" href="https://play.google.com/store/apps/details?id=com.splatform.imderi&amp;pcampaignid=web_share" aria-label="Google Play 다운로드"><svg
-                viewBox="0 0 24 24" aria-hidden="true">
-                <path
-                  d="M3 2.7v18.6L14.3 12 3 2.7Zm1.8-1.1 12.8 7.2-2.2 2.1L4.8 1.6Zm13.8 7.8 2.1 1.2c1.3.7 1.3 2.1 0 2.8l-2.1 1.2-2.8-2.6 2.8-2.6ZM4.8 22.4l10.6-9.3 2.2 2.1-12.8 7.2Z" />
-              </svg>Google Play </a>
+            <div class="store-button-slot">
+              <a class="button store-button" href="https://play.google.com/store/apps/details?id=com.splatform.imderi&amp;pcampaignid=web_share" aria-label="Google Play 다운로드">
+                <span class="store-button-label"><svg
+                      viewBox="0 0 24 24" aria-hidden="true">
+                      <path
+                        d="M3 2.7v18.6L14.3 12 3 2.7Zm1.8-1.1 12.8 7.2-2.2 2.1L4.8 1.6Zm13.8 7.8 2.1 1.2c1.3.7 1.3 2.1 0 2.8l-2.1 1.2-2.8-2.6 2.8-2.6ZM4.8 22.4l10.6-9.3 2.2 2.1-12.8 7.2Z" />
+                    </svg>Google Play</span>
+              </a>
+            </div>
             <!-- 임대리 출시 후 App Store URL 교체 -->
-            <a class="button store-button" data-store="ios" href="#" aria-label="App Store 다운로드 (출시 준비 중)"><svg
-                viewBox="0 0 24 24" aria-hidden="true">
-                <path
-                  d="M16.7 12.9c0-2 1.6-3 1.7-3.1-1-1.4-2.4-1.6-2.9-1.6-1.3-.1-2.5.8-3.2.8-.7 0-1.7-.8-2.8-.8-1.4 0-2.7.8-3.5 2-1.5 2.5-.4 6.4 1.1 8.5.7 1 1.5 2.1 2.6 2.1 1.1 0 1.5-.7 2.8-.7 1.3 0 1.7.7 2.8.7 1.2 0 1.9-1 2.6-2 .8-1.2 1.2-2.4 1.2-2.5-.1 0-2.4-.9-2.4-3.4ZM14.6 6.8c.6-.8 1.1-1.9 1-3-.9 0-2.1.6-2.8 1.4-.6.7-1.2 1.8-1 2.9 1 .1 2.1-.5 2.8-1.3Z" />
-              </svg>App Store </a>
+            <div class="store-button-slot">
+              <a class="button store-button" data-store="ios" href="#" aria-label="App Store 다운로드 (출시 준비 중)">
+                <span class="store-button-label"><svg
+                      viewBox="0 0 24 24" aria-hidden="true">
+                      <path
+                        d="M16.7 12.9c0-2 1.6-3 1.7-3.1-1-1.4-2.4-1.6-2.9-1.6-1.3-.1-2.5.8-3.2.8-.7 0-1.7-.8-2.8-.8-1.4 0-2.7.8-3.5 2-1.5 2.5-.4 6.4 1.1 8.5.7 1 1.5 2.1 2.6 2.1 1.1 0 1.5-.7 2.8-.7 1.3 0 1.7.7 2.8.7 1.2 0 1.9-1 2.6-2 .8-1.2 1.2-2.4 1.2-2.5-.1 0-2.4-.9-2.4-3.4ZM14.6 6.8c.6-.8 1.1-1.9 1-3-.9 0-2.1.6-2.8 1.4-.6.7-1.2 1.8-1 2.9 1 .1 2.1-.5 2.8-1.3Z" />
+                    </svg>App Store</span>
+              </a>
+            </div>
           </div>
         </div>
         <div class="download-art" aria-hidden="true">

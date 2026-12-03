@@ -124,3 +124,131 @@ if ('IntersectionObserver' in window && !reduceMotion.matches) {
     revealObserver.disconnect();
   });
 }
+
+// The button and its contents use separate springs for the magnetic effect.
+const storeRow = document.querySelector('#download .store-buttons');
+const magneticPointer = window.matchMedia('(any-hover: hover) and (any-pointer: fine)');
+
+if (storeRow) {
+  const spring = (value, stiffness, damping) => ({ value, target: value, velocity: 0, stiffness, damping });
+  const buttons = [...storeRow.querySelectorAll('.store-button')].map(button => ({
+    button,
+    label: button.querySelector('.store-button-label'),
+    x: spring(0, 170, 13),
+    y: spring(0, 170, 13),
+    labelX: spring(0, 220, 15),
+    labelY: spring(0, 220, 15),
+    scale: spring(1, 400, 18)
+  }));
+  const clamp = (value, min, max) => Math.max(min, Math.min(max, value));
+  let animation = 0;
+  let previousTime = 0;
+  let pressed = null;
+
+  function setTargets(entry, dx, dy, pull) {
+    entry.x.target = clamp(dx * .32 * pull, -9, 9);
+    entry.y.target = clamp(dy * .38 * pull, -10, 10);
+    entry.labelX.target = clamp(dx * .14 * pull, -4, 4);
+    entry.labelY.target = clamp(dy * .18 * pull, -5, 5);
+    entry.scale.target = entry === pressed ? .94 : 1 + .06 * pull;
+  }
+
+  function advance(state, dt) {
+    state.velocity += ((state.target - state.value) * state.stiffness - state.velocity * state.damping) * dt;
+    state.value += state.velocity * dt;
+    const moving = Math.abs(state.target - state.value) > .001 || Math.abs(state.velocity) > .001;
+    if (!moving) {
+      state.value = state.target;
+      state.velocity = 0;
+    }
+    return moving;
+  }
+
+  function frame(time) {
+    const dt = previousTime ? Math.min((time - previousTime) / 1000, 1 / 30) : 1 / 60;
+    previousTime = time;
+    let moving = false;
+    for (const entry of buttons) {
+      for (const state of [entry.x, entry.y, entry.labelX, entry.labelY, entry.scale]) {
+        if (advance(state, dt)) moving = true;
+      }
+      const x = clamp(entry.x.value, -10, 10);
+      const y = clamp(entry.y.value, -12, 12);
+      const scale = clamp(entry.scale.value, .9, 1.08);
+      entry.button.style.transform = `translate(${x}px,${y}px) scale(${scale})`;
+      entry.label.style.transform = `translate(${entry.labelX.value}px,${entry.labelY.value}px)`;
+      if (!x && !y && scale === 1) entry.button.style.removeProperty('transform');
+      if (!entry.labelX.value && !entry.labelY.value) entry.label.style.removeProperty('transform');
+    }
+    animation = moving ? requestAnimationFrame(frame) : 0;
+    if (!moving) previousTime = 0;
+  }
+
+  function scheduleFrame() {
+    if (!animation) animation = requestAnimationFrame(frame);
+  }
+
+  function updatePointer(event) {
+    if (!magneticPointer.matches || reduceMotion.matches || event.pointerType !== 'mouse') return;
+    const positions = buttons.map(entry => {
+      const bounds = entry.button.parentElement.getBoundingClientRect();
+      const dx = event.clientX - (bounds.left + bounds.width / 2);
+      const dy = event.clientY - (bounds.top + bounds.height / 2);
+      return { entry, dx, dy, distance: Math.hypot(dx, dy) };
+    });
+    const hovered = event.target.closest('.store-button');
+    const nearest = positions.find(({ entry }) => entry === pressed || (!pressed && entry.button === hovered))
+      ?? positions.reduce((a, b) => a.distance <= b.distance ? a : b);
+    for (const position of positions) {
+      const { entry, dx, dy, distance } = position;
+      const pull = position === nearest && distance < 130 ? 1 - distance / 130 * .35 : 0;
+      setTargets(entry, dx, dy, pull);
+    }
+    scheduleFrame();
+  }
+
+  function release(event) {
+    if (!pressed) return;
+    pressed.scale.velocity = event.type === 'pointerup' ? 3 : 0;
+    pressed = null;
+    if (event.type === 'pointerup' && storeRow.closest('.download-section').contains(event.target)) {
+      updatePointer(event);
+    } else {
+      relax();
+    }
+  }
+
+  function relax() {
+    buttons.forEach(entry => setTargets(entry, 0, 0, 0));
+    scheduleFrame();
+  }
+
+  function reset() {
+    cancelAnimationFrame(animation);
+    animation = previousTime = 0;
+    pressed = null;
+    for (const entry of buttons) {
+      setTargets(entry, 0, 0, 0);
+      for (const state of [entry.x, entry.y, entry.labelX, entry.labelY, entry.scale]) {
+        state.value = state.target;
+        state.velocity = 0;
+      }
+      entry.button.style.removeProperty('transform');
+      entry.label.style.removeProperty('transform');
+    }
+  }
+
+  const downloadSection = storeRow.closest('.download-section');
+  downloadSection.addEventListener('pointermove', updatePointer);
+  downloadSection.addEventListener('pointerleave', relax);
+  storeRow.addEventListener('pointerdown', event => {
+    if (!magneticPointer.matches || reduceMotion.matches || event.pointerType !== 'mouse' || event.button !== 0) return;
+    pressed = buttons.find(entry => entry.button.contains(event.target)) ?? null;
+    if (pressed) updatePointer(event);
+  });
+  window.addEventListener('pointerup', release);
+  window.addEventListener('pointercancel', release);
+  window.addEventListener('blur', reset);
+  reduceMotion.addEventListener('change', reset);
+  magneticPointer.addEventListener('change', reset);
+}

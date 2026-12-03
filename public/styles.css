@@ -1208,9 +1208,24 @@ em{
   height:25px;
   fill:currentColor
 }
-.store-button>span{
-  margin-left:10px;
-  font-size:19px
+.store-button-slot{
+  display:grid
+}
+.store-button-label{
+  display:inline-flex;
+  align-items:center;
+  gap:inherit
+}
+@media (any-hover:hover) and (any-pointer:fine) and (prefers-reduced-motion:no-preference){
+  #download .store-buttons{
+    gap:38px
+  }
+  #download .store-button{
+    transition:background .2s
+  }
+  #download .store-button:hover{
+    transform:none
+  }
 }
 .download-disclosure{
   font-size:11px;
@@ -1652,9 +1667,6 @@ dialog .fine-print{
     padding:15px 17px;
     gap:9px
   }
-  .store-button>span{
-    margin-left:2px
-  }
   .floating-actions{
     right:18px;
     bottom:18px
@@ -1987,13 +1999,12 @@ dialog .fine-print{
   .store-buttons{
     margin-top:29px;
     gap:10px;
-    flex-wrap:nowrap
+    flex-wrap:wrap
   }
   .store-button{
     padding:15px 15px;
     min-height:54px;
     font-size:13px;
-    flex:1;
     gap:8px;
     white-space:nowrap
   }
@@ -2001,9 +2012,8 @@ dialog .fine-print{
     width:22px;
     height:22px
   }
-  .store-button>span{
-    font-size:16px;
-    margin-left:0
+  .store-button-slot{
+    flex:1
   }
   .download-disclosure{
     font-size:10px;
