@@ -107,19 +107,35 @@ if ('IntersectionObserver' in window && !reduceMotion.matches) {
     }
     return true;
   });
+  const stepList = document.querySelector('.steps');
+  const steps = [...(stepList?.children ?? [])];
+  let nextStep = 0;
+
+  function reveal(element) {
+    element.classList.add('is-visible');
+    revealObserver.unobserve(element);
+  }
+
   const revealObserver = new IntersectionObserver(entries => {
     entries.forEach(entry => {
       if (!entry.isIntersecting) return;
-      entry.target.classList.add('is-visible');
-      revealObserver.unobserve(entry.target);
+      const stepIndex = steps.indexOf(entry.target);
+      if (stepIndex === -1) {
+        reveal(entry.target);
+        return;
+      }
+      // A fast scroll can bring a later step into view first.
+      while (nextStep <= stepIndex) reveal(steps[nextStep++]);
     });
   }, { threshold: 0, rootMargin: '0px 0px -24px 0px' });
+  stepList?.classList.add('is-sequenced');
   targets.forEach(element => {
     element.classList.add('scroll-fade');
     revealObserver.observe(element);
   });
   reduceMotion.addEventListener('change', event => {
     if (!event.matches) return;
+    stepList?.classList.remove('is-sequenced');
     targets.forEach(element => element.classList.add('is-visible'));
     revealObserver.disconnect();
   });

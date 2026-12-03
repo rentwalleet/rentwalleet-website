@@ -1053,6 +1053,44 @@ em{
   color:#555;
   line-height:1.45
 }
+@media(prefers-reduced-motion:no-preference){
+  .steps.is-sequenced{
+    --step-interval:.28s;
+    --step-ease:cubic-bezier(.22,1,.36,1)
+  }
+  .steps.is-sequenced>article{
+    --step-delay:0s;
+    translate:0 14px;
+    transition:opacity .46s var(--step-ease) var(--step-delay),translate .46s var(--step-ease) var(--step-delay)
+  }
+  .steps.is-sequenced>article:nth-child(2){
+    --step-delay:var(--step-interval)
+  }
+  .steps.is-sequenced>article:nth-child(3){
+    --step-delay:calc(2 * var(--step-interval))
+  }
+  .steps.is-sequenced>article.is-visible{
+    translate:none
+  }
+  .steps.is-sequenced>article.is-visible .step-icon img{
+    animation:jello-vertical .9s calc(var(--step-delay) + .08s) both
+  }
+  .steps.is-sequenced:has(> article)::before{
+    scale:0 1;
+    transform-origin:left;
+    transition:scale .95s ease-out
+  }
+  .steps.is-sequenced:has(> article.is-visible)::before{
+    scale:1 1
+  }
+  .steps.is-sequenced>article:not(:last-child)::after{
+    opacity:0;
+    transition:opacity .24s ease calc(var(--step-delay) + .18s)
+  }
+  .steps.is-sequenced>article.is-visible::after{
+    opacity:1
+  }
+}
 .steps-section .fine-print{
   margin:clamp(36px,6vw,88px) auto 0;
   color:#696d74;
@@ -2073,6 +2111,9 @@ dialog .fine-print{
   .steps{
     grid-template-columns:1fr;
     gap:36px
+  }
+  .steps.is-sequenced{
+    --step-interval:.14s
   }
   .steps::before,
   .steps article:not(:last-child)::after{
