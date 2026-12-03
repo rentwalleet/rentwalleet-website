@@ -2194,4 +2194,24 @@ dialog .fine-print{
 .faq-expand-icon::after{width:2px;height:16px}
 .scroll-fade{opacity:0;transition:opacity .7s ease}
 .scroll-fade.is-visible,.scroll-fade:focus-within{opacity:1}
+/* Adapted from the supplied Animista focus-in-contract effect (FreeBSD license). */
+@media(prefers-reduced-motion:no-preference){
+  .hero .is-active h1,
+  main h2.scroll-fade.is-visible,
+  main h2.scroll-fade:focus-within{
+    transition:none;
+    animation:focus-in-contract .7s cubic-bezier(.25,.46,.45,.94) both
+  }
+  @keyframes focus-in-contract{
+    from{
+      letter-spacing:.04em;
+      filter:blur(12px);
+      opacity:0
+    }
+    to{
+      filter:blur(0);
+      opacity:1
+    }
+  }
+}
 @media(prefers-reduced-motion:reduce){.scroll-fade{opacity:1;transition:none}}
