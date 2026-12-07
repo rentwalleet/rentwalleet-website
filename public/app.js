@@ -21,13 +21,6 @@ if (siteHeader) {
   }, { passive: true });
 }
 
-document.querySelectorAll('[data-store]').forEach(link => {
-  link.addEventListener('click', event => {
-    event.preventDefault();
-    window.alert('임대리 앱은 출시 준비 중입니다.');
-  });
-});
-
 document.querySelectorAll('.site-footer .social-links a').forEach(link => {
   link.addEventListener('click', event => {
     event.preventDefault();
