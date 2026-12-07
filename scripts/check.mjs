@@ -2,6 +2,10 @@ import assert from 'node:assert/strict';
 import { readFile, readdir, stat } from 'node:fs/promises';
 import path from 'node:path';
 const root = path.resolve('public');
+const storeUrls = new Map([
+  ['App Store 다운로드', 'https://apps.apple.com/kr/app/임대리-월세결제/id6838626045'],
+  ['Google Play 다운로드', 'https://play.google.com/store/apps/details?id=com.splatform.imderi&amp;pcampaignid=web_share'],
+]);
 let checked = 0;
 async function exists(url) {
   const pathname = decodeURIComponent(url.split(/[?#]/)[0]);
@@ -25,6 +29,14 @@ async function scan(dir) {
       for (const match of text.matchAll(/href="#([^"]+)"/g)) assert(ids.includes(match[1]), `Broken anchor: ${match[1]}`);
       for (const match of text.matchAll(/<img\b[^>]*>/g)) assert(/\balt="/.test(match[0]), `Missing image alt: ${file}`);
       for (const match of text.matchAll(/<a\b[^>]*target="_blank"[^>]*>/g)) assert(/rel="[^"]*noopener/.test(match[0]), 'Missing safe link rel');
+      for (const [link] of text.matchAll(/<a\b[^>]*>/g)) {
+        const classes = link.match(/\bclass="([^"]*)"/)?.[1].split(/\s+/) ?? [];
+        if (!classes.includes('store-button') && !classes.includes('brand-store-button')) continue;
+        const label = link.match(/\baria-label="([^"]+)"/)?.[1];
+        assert(storeUrls.has(label), `Unexpected app store label in ${file}: ${label}`);
+        assert.equal(link.match(/\bhref="([^"]+)"/)?.[1], storeUrls.get(label), `Invalid ${label} link in ${file}`);
+        assert(!/\bdata-store\b/.test(link), `Remove the app store placeholder in ${file}`);
+      }
     }
     if (item.name.endsWith('.css')) for (const match of text.matchAll(/url\(['"]?(\/[^)'"\s]+)['"]?\)/g)) await exists(match[1]);
     checked++;
