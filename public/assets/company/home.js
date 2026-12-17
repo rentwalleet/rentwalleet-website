@@ -1,6 +1,5 @@
 const motionPreference = window.matchMedia('(prefers-reduced-motion: reduce)');
 const video = document.querySelector('.home-hero-video');
-const motionButton = document.querySelector('.home-motion');
 const partnerRows = document.querySelector('.home-partner-rows');
 const partnerSets = [...partnerRows.querySelectorAll('.home-partner-set')];
 const revealTargets = document.querySelectorAll('[data-reveal]');
@@ -9,7 +8,6 @@ const inquiryDialog = document.getElementById('inquiry-dialog');
 const supportsObservation = 'IntersectionObserver' in window;
 let heroInView = !supportsObservation;
 let partnersInView = !supportsObservation;
-let pausedByVisitor = false;
 let typingTimer;
 
 document.querySelector('.home-inquiry').addEventListener('click', () => inquiryDialog.showModal());
@@ -52,7 +50,7 @@ function updatePartnerTracks() {
 }
 
 function syncMotion() {
-  const canAnimate = !document.hidden && !pausedByVisitor && !motionPreference.matches;
+  const canAnimate = !document.hidden && !motionPreference.matches;
   partnerRows.classList.toggle('is-moving', canAnimate && partnersInView);
 
   if (!canAnimate || !heroInView || navigator.connection?.saveData) {
@@ -106,17 +104,6 @@ function typeHeading() {
   }, 68);
 }
 
-motionButton.hidden = false;
-motionButton.addEventListener('click', () => {
-  pausedByVisitor = !pausedByVisitor;
-  motionButton.setAttribute('aria-pressed', String(pausedByVisitor));
-  motionButton.setAttribute('aria-label', pausedByVisitor
-    ? '배경 영상과 로고 움직임 재생'
-    : '배경 영상과 로고 움직임 일시 정지');
-  if (pausedByVisitor) stopTyping();
-  syncMotion();
-});
-
 if (supportsObservation) {
   const visibility = new IntersectionObserver(entries => {
     entries.forEach(entry => {
@@ -134,7 +121,7 @@ if (supportsObservation) {
         if (!isIntersecting) return;
         reveal.unobserve(target);
         target.classList.remove('is-pending-reveal');
-        if (motionPreference.matches || pausedByVisitor) return;
+        if (motionPreference.matches) return;
 
         target.classList.add('is-revealed');
         if (target === serviceTitle) typeHeading();
