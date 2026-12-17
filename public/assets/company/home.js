@@ -135,12 +135,15 @@ if (supportsObservation) {
   }
 }
 
-motionPreference.addEventListener('change', () => {
+function updateMotionPreference() {
   stopTyping();
   if (motionPreference.matches) revealTargets.forEach(target => target.classList.remove('is-pending-reveal'));
   updatePartnerTracks();
   syncMotion();
-});
+}
+
+if (motionPreference.addEventListener) motionPreference.addEventListener('change', updateMotionPreference);
+else motionPreference.addListener(updateMotionPreference);
 document.addEventListener('visibilitychange', syncMotion);
 updatePartnerTracks();
 syncMotion();
