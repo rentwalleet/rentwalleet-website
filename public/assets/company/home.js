@@ -4,13 +4,10 @@ const partnerRows = document.querySelector('.home-partner-rows');
 const partnerSets = [...partnerRows.querySelectorAll('.home-partner-set')];
 const revealTargets = document.querySelectorAll('[data-reveal]');
 const serviceTitle = document.getElementById('services-title');
-const inquiryDialog = document.getElementById('inquiry-dialog');
 const supportsObservation = 'IntersectionObserver' in window;
 let heroInView = !supportsObservation;
 let partnersInView = !supportsObservation;
 let typingTimer;
-
-document.querySelector('.home-inquiry').addEventListener('click', () => inquiryDialog.showModal());
 
 document.querySelectorAll('.site-footer .social-links a').forEach(link => {
   link.addEventListener('click', event => {

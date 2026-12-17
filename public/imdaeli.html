@@ -35,16 +35,23 @@
   <script type="application/ld+json">
   {"@context":"https://schema.org","@type":"Organization","name":"주식회사 월리트","alternateName":"임대리","url":"https://rentwalleet.com/","logo":"https://rentwalleet.com/assets/brand-logo.png","email":"help@rentwalleet.com","telephone":"02-3482-2085","address":{"@type":"PostalAddress","streetAddress":"벌말로102번길 49, 208-1호 (관양동, 안양스마트베이2)","addressLocality":"안양시 동안구","addressRegion":"경기도","addressCountry":"KR"}}
   </script>
+  <link rel="stylesheet" href="/assets/company/header.css">
+  <script type="module" src="/assets/company/header.js"></script>
 </head>
 
 <body>
   <a class="skip-link" href="#main">본문 바로가기</a>
-  <!-- 메뉴 없는 원페이지. 로고와 앱 다운로드 CTA만 배치합니다. -->
-  <header class="site-header">
-    <div class="header-inner">
-      <a class="brand" href="#top" aria-label="임대리 처음으로"><img src="/assets/brand-logo.png" width="1418" height="687"
-          alt="임대리"></a>
-      <a class="button button-small button-dark" href="#download">앱 다운로드 </a>
+  <header class="walleet-header">
+    <div class="walleet-header-inner">
+      <a class="walleet-header-logo" href="/" aria-label="월리트 홈">
+        <img src="/assets/company/walleet-logo-ty1-bk.png" alt="WALLEET" width="623" height="89">
+      </a>
+      <button class="walleet-menu-toggle" type="button" aria-expanded="false" aria-controls="walleet-nav" hidden>메뉴 <span aria-hidden="true">☰</span></button>
+      <nav id="walleet-nav" class="walleet-header-nav" aria-label="서비스 메뉴">
+        <a href="/imdaeli">임대료 결제 서비스</a>
+        <a href="/sikbujang">식자재 결제 서비스</a>
+        <button class="walleet-inquiry" type="button" aria-haspopup="dialog" aria-controls="inquiry-dialog">문의하기</button>
+      </nav>
     </div>
   </header>
   <main id="main">
@@ -406,6 +413,11 @@
     <p>카카오 상담 채널은 준비 중입니다.<br>궁금하신 점은 고객센터로 문의해 주세요.</p><a class="button button-dark" href="tel:0234822085">02-3482-2085
       전화하기</a>
     <p class="fine-print">평일 10:00–18:00 · 주말·공휴일 휴무</p>
+  </dialog>
+
+  <dialog id="inquiry-dialog" class="walleet-inquiry-dialog" aria-labelledby="inquiry-title">
+    <h2 id="inquiry-title">준비 중 입니다.</h2>
+    <button class="walleet-inquiry-close" type="button">닫기</button>
   </dialog>
 </body>
 

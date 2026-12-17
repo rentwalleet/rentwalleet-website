@@ -2,6 +2,15 @@ import assert from 'node:assert/strict';
 import { readFile, readdir, stat } from 'node:fs/promises';
 import path from 'node:path';
 const root = path.resolve('public');
+const home = (await readFile(path.join(root, 'index.html'), 'utf8')).replace(/\r\n/g, '\n');
+const sharedComponents = [
+  /<header class="walleet-header">[\s\S]+?<\/header>/g,
+  /<dialog id="inquiry-dialog"[\s\S]+?<\/dialog>/g,
+].map(pattern => {
+  const expected = home.match(pattern);
+  assert.equal(expected?.length, 1, 'Expected one shared header or inquiry dialog on the homepage');
+  return { pattern, expected };
+});
 const storeUrls = new Map([
   ['App Store 다운로드', 'https://apps.apple.com/kr/app/임대리-월세결제/id6838626045'],
   ['Google Play 다운로드', 'https://play.google.com/store/apps/details?id=com.splatform.imderi&amp;pcampaignid=web_share'],
@@ -22,6 +31,10 @@ async function scan(dir) {
     if (!/\.(html|css|js|xml|txt)$/.test(item.name)) continue;
     const text = await readFile(file, 'utf8');
     if (item.name.endsWith('.html')) {
+      const normalized = text.replace(/\r\n/g, '\n');
+      for (const { pattern, expected } of sharedComponents) {
+        assert.deepEqual(normalized.match(pattern), expected, `Shared navigation differs in ${file}`);
+      }
       const ids = [...text.matchAll(/\bid="([^"]+)"/g)].map(x => x[1]);
       assert.equal(ids.length, new Set(ids).size, `Duplicate ids: ${file}`);
       for (const match of text.matchAll(/(?:src|href|poster)="([^"]+)"/g)) {

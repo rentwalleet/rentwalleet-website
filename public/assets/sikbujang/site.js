@@ -1,26 +1,3 @@
-const menuToggle = document.querySelector('.menu-toggle');
-const navigation = document.getElementById('service-nav');
-
-function setMenu(open) {
-  menuToggle.setAttribute('aria-expanded', String(open));
-  navigation.classList.toggle('is-open', open);
-}
-
-menuToggle.hidden = false;
-menuToggle.addEventListener('click', () => {
-  setMenu(menuToggle.getAttribute('aria-expanded') === 'false');
-});
-navigation.addEventListener('click', (event) => {
-  if (event.target.closest('a')) setMenu(false);
-});
-document.addEventListener('keydown', (event) => {
-  if (event.key === 'Escape' && menuToggle.getAttribute('aria-expanded') === 'true') {
-    setMenu(false);
-    menuToggle.focus();
-  }
-});
-matchMedia('(max-width: 680px)').addEventListener('change', () => setMenu(false));
-
 const faqInput = document.getElementById('faq-query');
 
 if (faqInput) {

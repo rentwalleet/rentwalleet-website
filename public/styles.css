@@ -12,15 +12,13 @@
   --ink:#202326;
   --muted:#81858c;
   --line:#e6e8eb;
-  --wrap:1200px;
-  --header:88px
+  --wrap:1200px
 }
 *{
   box-sizing:border-box
 }
 html{
-  scroll-behavior:smooth;
-  scroll-padding-top:var(--header)
+  scroll-behavior:smooth
 }
 body{
   margin:0;
@@ -152,38 +150,6 @@ em{
 }
 .skip-link:focus{
   top:10px
-}
-.site-header{
-  height:var(--header);
-  position:sticky;
-  top:0;
-  z-index:20;
-  background:#ffffffed;
-  backdrop-filter:blur(14px);
-  border-bottom:1px solid #00000006;
-  transition:transform .2s ease
-}
-.site-header.is-hidden:not(:focus-within){
-  transform:translateY(-100%);
-  pointer-events:none
-}
-.header-inner{
-  height:100%;
-  width:min(1360px,calc(100% - 96px));
-  margin:auto;
-  display:flex;
-  align-items:center;
-  justify-content:space-between
-}
-.brand{
-  display:block;
-  width:104px
-}
-.brand img{
-  width:104px;
-  height:auto;
-  max-height:58px;
-  object-fit:contain
 }
 .hero{
   position:relative;
@@ -1579,13 +1545,7 @@ dialog .fine-print{
   }
 }
 @media(max-width:1199px){
-  :root{
-    --header:78px
-  }
   .wrap{
-    width:calc(100% - 80px)
-  }
-  .header-inner{
     width:calc(100% - 80px)
   }
   .hero h1,.hero h2{
@@ -1701,14 +1661,8 @@ dialog .fine-print{
   }
 }
 @media(max-width:767px){
-  :root{
-    --header:68px
-  }
-  .wrap,.header-inner{
+  .wrap{
     width:calc(100% - 44px)
-  }
-  .brand,.brand img{
-    width:83px
   }
   .button-small{
     font-size:12px;

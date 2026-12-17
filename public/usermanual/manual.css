@@ -46,7 +46,7 @@
 
 .manual-nav {
   position: sticky;
-  top: 24px;
+  top: calc(var(--walleet-header-height) + 24px);
   padding: 12px;
   border: 1px solid var(--line);
   border-radius: 18px;

@@ -1,17 +1,24 @@
-import { cp, mkdir, readFile, writeFile } from 'node:fs/promises';
+import { cp, mkdir, readFile, readdir, writeFile } from 'node:fs/promises';
 import { createHash } from 'node:crypto';
 await mkdir('dist', { recursive: true });
 await cp('public', 'dist', { recursive: true });
-const homePage = 'dist/index.html';
-let homeHtml = await readFile(homePage, 'utf8');
-for (const asset of ['/assets/company/home.css', '/assets/company/home.js']) {
+const versionedAssets = [
+  '/assets/company/header.css', '/assets/company/header.js',
+  '/assets/company/home.css', '/assets/company/home.js',
+  '/assets/sikbujang/site.css', '/assets/sikbujang/site.js',
+];
+const assetVersions = await Promise.all(versionedAssets.map(async asset => {
   const bytes = await readFile(`dist${asset}`);
   const version = createHash('sha256').update(bytes).digest('hex').slice(0, 12);
-  const reference = `"${asset}"`;
-  if (!homeHtml.includes(reference)) throw new Error(`Missing homepage asset reference: ${asset}`);
-  homeHtml = homeHtml.replace(reference, `"${asset}?v=${version}"`);
-}
-await writeFile(homePage, homeHtml);
+  return [`"${asset}"`, `"${asset}?v=${version}"`];
+}));
+const pages = (await readdir('dist', { recursive: true })).filter(file => file.endsWith('.html'));
+await Promise.all(pages.map(async page => {
+  const file = `dist/${page}`;
+  const html = await readFile(file, 'utf8');
+  const versioned = assetVersions.reduce((text, [reference, replacement]) => text.replaceAll(reference, replacement), html);
+  if (versioned !== html) await writeFile(file, versioned);
+}));
 
 const hashes = await Promise.all(['index.html', 'imdaeli.html'].map(async page => {
   const html = await readFile(`dist/${page}`, 'utf8');

@@ -18,21 +18,22 @@
   <link rel="stylesheet" href="/assets/sikbujang/site.css">
   <link rel="stylesheet" href="/assets/company/footer.css">
   <script defer src="/assets/sikbujang/site.js"></script>
+  <link rel="stylesheet" href="/assets/company/header.css">
+  <script type="module" src="/assets/company/header.js"></script>
 </head>
 
 <body>
   <a class="skip-link" href="#main">본문으로 건너뛰기</a>
-  <header class="site-header">
-    <div class="container header-inner">
-      <a class="brand" href="/sikbujang/"><img src="/assets/sikbujang/logo.png" width="638" height="290"
-          alt="식부장 홈"></a>
-      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="service-nav" hidden>메뉴 <span
-          aria-hidden="true">☰</span></button>
-      <nav id="service-nav" class="site-nav" aria-label="식부장 메뉴">
-        <a href="#service">서비스 소개</a>
-        <a href="#how-to">이용 방법</a>
-        <a href="/sikbujang/faq/">FAQ</a>
-        <a class="button button-primary" href="#download">앱 다운로드</a>
+  <header class="walleet-header">
+    <div class="walleet-header-inner">
+      <a class="walleet-header-logo" href="/" aria-label="월리트 홈">
+        <img src="/assets/company/walleet-logo-ty1-bk.png" alt="WALLEET" width="623" height="89">
+      </a>
+      <button class="walleet-menu-toggle" type="button" aria-expanded="false" aria-controls="walleet-nav" hidden>메뉴 <span aria-hidden="true">☰</span></button>
+      <nav id="walleet-nav" class="walleet-header-nav" aria-label="서비스 메뉴">
+        <a href="/imdaeli">임대료 결제 서비스</a>
+        <a href="/sikbujang">식자재 결제 서비스</a>
+        <button class="walleet-inquiry" type="button" aria-haspopup="dialog" aria-controls="inquiry-dialog">문의하기</button>
       </nav>
     </div>
   </header>
@@ -273,6 +274,11 @@
       </div>
     </div>
   </footer>
+
+  <dialog id="inquiry-dialog" class="walleet-inquiry-dialog" aria-labelledby="inquiry-title">
+    <h2 id="inquiry-title">준비 중 입니다.</h2>
+    <button class="walleet-inquiry-close" type="button">닫기</button>
+  </dialog>
 </body>
 
 </html>

@@ -11,10 +11,25 @@
   <link rel="stylesheet" href="/styles.css?v=4fa22459bed2">
   <link rel="stylesheet" href="/usermanual/manual.css">
   <script src="/app.js?v=51175905cac0" defer></script>
+  <link rel="stylesheet" href="/assets/company/header.css">
+  <script type="module" src="/assets/company/header.js"></script>
 </head>
 
 <body class="faq-site" id="top">
   <a class="skip-link" href="#manual-content">본문 바로가기</a>
+  <header class="walleet-header">
+    <div class="walleet-header-inner">
+      <a class="walleet-header-logo" href="/" aria-label="월리트 홈">
+        <img src="/assets/company/walleet-logo-ty1-bk.png" alt="WALLEET" width="623" height="89">
+      </a>
+      <button class="walleet-menu-toggle" type="button" aria-expanded="false" aria-controls="walleet-nav" hidden>메뉴 <span aria-hidden="true">☰</span></button>
+      <nav id="walleet-nav" class="walleet-header-nav" aria-label="서비스 메뉴">
+        <a href="/imdaeli">임대료 결제 서비스</a>
+        <a href="/sikbujang">식자재 결제 서비스</a>
+        <button class="walleet-inquiry" type="button" aria-haspopup="dialog" aria-controls="inquiry-dialog">문의하기</button>
+      </nav>
+    </div>
+  </header>
   <main class="wrap manual-page" id="manual-content">
     <a class="button button-small button-dark" href="/imdaeli">← 첫 화면으로 돌아가기</a>
 
@@ -447,6 +462,11 @@
       <span>맨 위로</span>
     </a>
   </div>
+
+  <dialog id="inquiry-dialog" class="walleet-inquiry-dialog" aria-labelledby="inquiry-title">
+    <h2 id="inquiry-title">준비 중 입니다.</h2>
+    <button class="walleet-inquiry-close" type="button">닫기</button>
+  </dialog>
 </body>
 
 </html>
