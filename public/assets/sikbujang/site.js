@@ -71,3 +71,10 @@ if (faqInput) {
   count.hidden = false;
   updateResults();
 }
+
+document.querySelectorAll('.site-footer .social-links a').forEach(link => {
+  link.addEventListener('click', event => {
+    event.preventDefault();
+    window.alert('SNS 채널은 준비 중입니다.');
+  });
+});
