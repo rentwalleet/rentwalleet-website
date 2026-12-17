@@ -10,8 +10,9 @@ let checked = 0;
 async function exists(url) {
   const pathname = decodeURIComponent(url.split(/[?#]/)[0]);
   let target = path.join(root, pathname);
-  const info = await stat(target);
-  if (info.isDirectory()) target = path.join(target, 'index.html');
+  const info = await stat(target).catch(error => { if (error.code !== 'ENOENT') throw error; });
+  if (info?.isDirectory()) target = path.join(target, 'index.html');
+  else if (!info && !path.extname(target)) target += '.html';
   await stat(target);
 }
 async function scan(dir) {
@@ -23,7 +24,7 @@ async function scan(dir) {
     if (item.name.endsWith('.html')) {
       const ids = [...text.matchAll(/\bid="([^"]+)"/g)].map(x => x[1]);
       assert.equal(ids.length, new Set(ids).size, `Duplicate ids: ${file}`);
-      for (const match of text.matchAll(/(?:src|href)="([^"#]+)"/g)) {
+      for (const match of text.matchAll(/(?:src|href|poster)="([^"]+)"/g)) {
         if (match[1].startsWith('/')) await exists(match[1]);
       }
       for (const match of text.matchAll(/href="#([^"]+)"/g)) assert(ids.includes(match[1]), `Broken anchor: ${match[1]}`);
@@ -43,11 +44,13 @@ async function scan(dir) {
   }
 }
 await scan(root);
-const home = await readFile(path.join(root, 'index.html'), 'utf8');
-assert.equal([...home.matchAll(/<h1>/g)].length, 1, 'Expected one H1');
-assert(home.includes('https://rentwalleet.com/'), 'Missing canonical domain');
-assert(!/dreampay|id6752551083|드림페이/.test(home), 'Remove temporary app destination');
-JSON.parse(home.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1]);
+for (const [file, route] of [['index.html', '/'], ['imdaeli.html', '/imdaeli']]) {
+  const html = await readFile(path.join(root, file), 'utf8');
+  assert.equal([...html.matchAll(/<h1\b/g)].length, 1, `Expected one H1 in ${file}`);
+  assert(html.includes(`rel="canonical" href="https://rentwalleet.com${route}"`), `Incorrect canonical in ${file}`);
+  assert(!/dreampay|id6752551083|드림페이/.test(html), 'Remove temporary app destination');
+  JSON.parse(html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1]);
+}
 assert((await stat(path.join(root, 'assets/PretendardVariable.woff2'))).size > 100000, 'Missing local font');
 assert(!(await readFile(path.join(root, '_headers'), 'utf8')).includes('PLACEHOLDER'), 'Unresolved CSP hash');
 console.log(`PASS: ${checked} text files; local assets, anchors, SEO JSON, images and download links.`);

@@ -10,7 +10,7 @@
 
 임대리는 현재 출시를 준비하고 있습니다. 서비스 이용 조건과 혜택은 운영 정책에 따라 달라질 수 있습니다.
 
-[임대리 웹사이트](https://rentwalleet.com) · [카카오 상담](https://pf.kakao.com/_WxcNmX)
+[임대리 웹사이트](https://rentwalleet.com/imdaeli) · [카카오 상담](https://pf.kakao.com/_WxcNmX)
 
 고객센터 **02-3482-2085** | 평일 10:00~18:00
 이메일 **help@rentwalleet.com**
