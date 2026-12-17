@@ -34,7 +34,7 @@ partnerSets.forEach((set, index) => {
 });
 
 function updatePartnerTracks() {
-  partnerSets.forEach(set => {
+  partnerSets.forEach((set, index) => {
     const track = set.parentElement;
     if (motionPreference.matches && track.classList.contains('home-partner-track')) {
       track.replaceWith(set);
@@ -45,6 +45,12 @@ function updatePartnerTracks() {
       copy.setAttribute('aria-hidden', 'true');
       set.replaceWith(movingTrack);
       movingTrack.append(set, copy);
+      // The shorter third row needs one more repeat at desktop card sizes.
+      if (index === 2) {
+        const extraCopy = copy.cloneNode(true);
+        extraCopy.classList.add('home-partner-extra');
+        movingTrack.append(extraCopy);
+      }
     }
   });
 }

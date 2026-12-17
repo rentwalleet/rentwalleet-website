@@ -113,37 +113,9 @@
 .home-services {
   display: grid;
   justify-items: center;
-  padding: 0 20px clamp(78px, 14.5vw, 215px);
+  padding: calc(44px + clamp(35px, 5.2vw, 83px)) 20px clamp(78px, 14.5vw, 215px);
+  background: #fff url("/assets/company/bg-app-select.jpg") center / cover no-repeat;
   text-align: center;
-}
-
-.home-service-jump {
-  display: grid;
-  place-items: center;
-  width: 44px;
-  height: 44px;
-  margin-bottom: clamp(35px, 5.2vw, 83px);
-}
-
-.home-service-jump span {
-  position: relative;
-  top: -5px;
-}
-
-.home-service-jump span::before,
-.home-service-jump span::after {
-  content: "";
-  display: block;
-  width: 17px;
-  height: 17px;
-  border: solid currentColor;
-  border-width: 0 3px 3px 0;
-  border-radius: 2px;
-  transform: rotate(45deg);
-}
-
-.home-service-jump span::after {
-  margin-top: -8px;
 }
 
 .home-services h2 {
@@ -190,7 +162,7 @@
   overflow: hidden;
   border-radius: clamp(15px, 2.2vw, 33px);
   background: #f2dccd;
-  box-shadow: 4px 5px 0 #00000018;
+  transition: box-shadow 220ms ease;
 }
 
 .home-service-card + .home-service-card {
@@ -201,6 +173,7 @@
   width: 100%;
   aspect-ratio: 7 / 10;
   object-fit: cover;
+  transition: transform 220ms ease;
 }
 
 .home-service-card > span {
@@ -223,8 +196,18 @@
 }
 
 @media (hover: hover) {
+  .home-service-card:hover {
+    box-shadow: 0 12px 30px #00000040;
+  }
+
   .home-service-card:hover > span {
     opacity: 1;
+  }
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .home-service-card:hover img {
+    transform: scale(1.04);
   }
 }
 
@@ -232,7 +215,7 @@
   --logo-width: max(144px, 26.2vw);
   --logo-gap: clamp(9px, 1.3vw, 20px);
   padding-block: clamp(58px, 7.2vw, 104px) clamp(50px, 6vw, 94px);
-  background: #272c33;
+  background: #272c33 url("/assets/company/bg-business.jpg") center / cover no-repeat fixed;
   color: #fff;
   text-align: center;
 }
@@ -285,6 +268,7 @@
 }
 
 .home-partner-track {
+  --logo-scroll-distance: -50%;
   display: flex;
   width: max-content;
   animation: home-partner-scroll 38s linear infinite paused;
@@ -317,8 +301,26 @@
   flex: none;
 }
 
+.home-partner-track .home-partner-extra {
+  display: none;
+}
+
+@media (min-width: 1024px) {
+  .home-partners {
+    --logo-width: 18.34vw;
+  }
+
+  .home-partner-row:nth-child(3) .home-partner-track {
+    --logo-scroll-distance: calc(-100% / 3);
+  }
+
+  .home-partner-track .home-partner-extra {
+    display: flex;
+  }
+}
+
 @keyframes home-partner-scroll {
-  to { transform: translateX(-50%); }
+  to { transform: translateX(var(--logo-scroll-distance)); }
 }
 
 .home-inquiry-dialog {
@@ -405,6 +407,7 @@
     animation-play-state: paused !important;
   }
 
+  .home-service-card,
   .home-service-card > span {
     transition: none;
   }
