@@ -61,7 +61,7 @@
   display: grid;
   justify-items: center;
   padding: calc(44px + clamp(35px, 5.2vw, 83px)) 20px clamp(78px, 14.5vw, 215px);
-  background: #fff url("/assets/company/bg-app-select.jpg") center / cover no-repeat;
+  background: #fff url("/assets/company/bg-app-select-02.jpg") center 30% / cover no-repeat;
   text-align: center;
 }
 
