@@ -3,10 +3,12 @@ const video = document.querySelector('.home-hero-video');
 const partnerRows = document.querySelector('.home-partner-rows');
 const partnerSets = [...partnerRows.querySelectorAll('.home-partner-set')];
 const revealTargets = document.querySelectorAll('[data-reveal]');
+const services = document.getElementById('services');
 const serviceTitle = document.getElementById('services-title');
 const supportsObservation = 'IntersectionObserver' in window;
 let heroInView = !supportsObservation;
 let partnersInView = !supportsObservation;
+let servicesInView = !supportsObservation;
 let typingTimer;
 
 document.querySelectorAll('.site-footer .social-links a').forEach(link => {
@@ -55,6 +57,7 @@ function updatePartnerTracks() {
 function syncMotion() {
   const canAnimate = !document.hidden && !motionPreference.matches;
   partnerRows.classList.toggle('is-moving', canAnimate && partnersInView);
+  services.classList.toggle('is-flight-visible', canAnimate && servicesInView);
 
   if (!canAnimate || !heroInView || navigator.connection?.saveData) {
     video.pause();
@@ -111,12 +114,14 @@ if (supportsObservation) {
   const visibility = new IntersectionObserver(entries => {
     entries.forEach(entry => {
       if (entry.target === video.parentElement) heroInView = entry.isIntersecting;
-      else partnersInView = entry.isIntersecting;
+      else if (entry.target === partnerRows) partnersInView = entry.isIntersecting;
+      else servicesInView = entry.isIntersecting;
     });
     syncMotion();
   });
   visibility.observe(video.parentElement);
   visibility.observe(partnerRows);
+  visibility.observe(services);
 
   if (!motionPreference.matches) {
     const reveal = new IntersectionObserver(entries => {
