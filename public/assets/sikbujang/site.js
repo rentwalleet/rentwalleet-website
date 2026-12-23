@@ -1,3 +1,41 @@
+const heroVideo = document.querySelector('.hero-video');
+
+if (heroVideo) {
+  const motionPreference = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const connection = navigator.connection;
+  let heroInView = !('IntersectionObserver' in window);
+
+  function syncHeroVideo() {
+    if (!heroInView || document.hidden || motionPreference.matches || connection?.saveData) {
+      heroVideo.pause();
+      return;
+    }
+
+    if (!heroVideo.hasAttribute('src')) {
+      heroVideo.muted = true;
+      heroVideo.src = heroVideo.dataset.src;
+    }
+    if (heroVideo.paused) {
+      heroVideo.play().catch(() => {
+        // Keep the poster available if the browser blocks autoplay.
+      });
+    }
+  }
+
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver(([entry]) => {
+      heroInView = entry.isIntersecting;
+      syncHeroVideo();
+    }).observe(heroVideo.parentElement);
+  }
+
+  document.addEventListener('visibilitychange', syncHeroVideo);
+  if (motionPreference.addEventListener) motionPreference.addEventListener('change', syncHeroVideo);
+  else motionPreference.addListener(syncHeroVideo);
+  connection?.addEventListener?.('change', syncHeroVideo);
+  syncHeroVideo();
+}
+
 const faqInput = document.getElementById('faq-query');
 
 if (faqInput) {
