@@ -4,23 +4,32 @@ if (heroVideo) {
   const motionPreference = window.matchMedia('(prefers-reduced-motion: reduce)');
   const connection = navigator.connection;
   let heroInView = !('IntersectionObserver' in window);
+  let videoSource = heroVideo.dataset.src;
 
   function syncHeroVideo() {
-    if (!heroInView || document.hidden || motionPreference.matches || connection?.saveData) {
+    const canPlay = heroInView && !document.hidden && !motionPreference.matches && !connection?.saveData;
+    heroVideo.autoplay = canPlay;
+    if (!canPlay) {
       heroVideo.pause();
       return;
     }
 
-    if (!heroVideo.hasAttribute('src')) {
-      heroVideo.muted = true;
-      heroVideo.src = heroVideo.dataset.src;
-    }
+    heroVideo.muted = true;
+    if (heroVideo.getAttribute('src') !== videoSource) heroVideo.src = videoSource;
     if (heroVideo.paused) {
-      heroVideo.play().catch(() => {
-        // Keep the poster available if the browser blocks autoplay.
+      heroVideo.play().catch(error => {
+        if (error.name === 'NotAllowedError') document.addEventListener('click', syncHeroVideo, { once: true });
       });
     }
   }
+
+  heroVideo.addEventListener('error', () => {
+    if (videoSource === heroVideo.dataset.src) {
+      videoSource = heroVideo.dataset.fallbackSrc;
+      syncHeroVideo();
+    }
+  });
+  heroVideo.addEventListener('playing', () => document.removeEventListener('click', syncHeroVideo));
 
   if ('IntersectionObserver' in window) {
     new IntersectionObserver(([entry]) => {

@@ -111,12 +111,6 @@ h3 { font-size: clamp(1.2rem, 2.2vw, 1.5rem); font-weight: 760; }
 .hero h1 span { color: #b7eff0; }
 .hero .kicker { color: #cbf4f3; }
 .hero .lead { color: #f2f6f7; }
-.hero .actions { justify-content: center; }
-.hero .button-primary { background: var(--aqua); color: #132c30; }
-.hero .button-primary:hover { background: #b7eff0; }
-.hero .button-outline { border-color: #fffd; background: #09191d5c; color: #fff; }
-.hero .button-outline:hover { background: #09191db8; }
-.hero :focus-visible { outline-color: #fff; }
 
 .section { padding-block: clamp(64px, 10vw, 125px); }
 .section-soft { background: var(--soft); }
