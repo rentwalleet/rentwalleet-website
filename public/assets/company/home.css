@@ -405,6 +405,19 @@
   to { opacity: 1; transform: translateY(0); }
 }
 
+@media (min-width: 768px) {
+  .home-services,
+  .home-partners {
+    align-content: center;
+    padding-block: clamp(58px, 7.2vw, 104px);
+  }
+
+  .home-partners {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
 @media (max-width: 767px) {
   .home-services {
     min-height: 0;
