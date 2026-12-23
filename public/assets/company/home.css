@@ -62,7 +62,9 @@
   isolation: isolate;
   overflow: hidden;
   display: grid;
+  align-content: start;
   justify-items: center;
+  min-height: 1080px;
   padding: calc(44px + clamp(35px, 5.2vw, 83px)) 20px clamp(72px, 8vw, 122px);
   background:
     radial-gradient(ellipse at 11% 100%, #ffedf2 0%, #ffd3ee 22%, transparent 52%),
@@ -127,46 +129,6 @@
   aspect-ratio: 1.2;
   clip-path: polygon(50% 0, 100% 100%, 0 100%, 50% 0, 50% 16%, 14% 91%, 86% 91%, 50% 16%);
   background: #ffffffe0;
-}
-
-.home-service-flight {
-  --flight-travel: clamp(86px, 15vw, 235px);
-  position: absolute;
-  z-index: 1;
-  top: clamp(50px, 9vw, 132px);
-  right: clamp(20px, 7vw, 120px);
-  width: clamp(70px, 12vw, 168px);
-}
-
-.home-service-airplane {
-  position: relative;
-  width: 100%;
-}
-
-.home-service-contrail {
-  position: absolute;
-  top: 40%;
-  right: 52%;
-  width: 166%;
-  max-width: none;
-  opacity: .85;
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  .home-service-flight {
-    animation: home-service-flight 12s linear infinite paused;
-  }
-
-  .home-services.is-flight-visible .home-service-flight {
-    animation-play-state: running;
-  }
-}
-
-@keyframes home-service-flight {
-  0% { transform: translate(calc(-1 * var(--flight-travel)), var(--flight-travel)); opacity: 0; }
-  12% { opacity: 1; }
-  62% { opacity: 1; }
-  78%, 100% { transform: translate(var(--flight-travel), calc(-1 * var(--flight-travel))); opacity: 0; }
 }
 
 .home-services h2 {
@@ -460,12 +422,6 @@
     top: 22%;
     left: 7%;
     width: 20px;
-  }
-
-  .home-service-flight {
-    top: 38px;
-    right: 10px;
-    width: 64px;
   }
 
   .home-partners {
