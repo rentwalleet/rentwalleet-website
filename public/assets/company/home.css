@@ -66,69 +66,9 @@
   justify-items: center;
   min-height: 1080px;
   padding: calc(44px + clamp(35px, 5.2vw, 83px)) 20px clamp(72px, 8vw, 122px);
-  background:
-    radial-gradient(ellipse at 11% 100%, #ffedf2 0%, #ffd3ee 22%, transparent 52%),
-    radial-gradient(ellipse at 96% 92%, #c3eadc 0%, transparent 48%),
-    radial-gradient(ellipse at 96% 39%, #75c8e3 0%, #86afea 24%, transparent 51%),
-    radial-gradient(ellipse at 53% 78%, #ed9be1 0%, transparent 59%),
-    linear-gradient(128deg, #d4a6e9 0%, #dcafea 51%, #e9b1e4 72%, #a4bceb 100%);
+  background: #dcc4ee url("/assets/company/bg-app-select-03.jpg") center / cover no-repeat;
   color: #281f37;
   text-align: center;
-}
-
-.home-service-scene {
-  position: absolute;
-  z-index: -1;
-  inset: 0;
-  pointer-events: none;
-}
-
-.home-service-scene::before,
-.home-service-scene::after {
-  content: "";
-  position: absolute;
-  aspect-ratio: 1;
-  border: 1px solid #fff4;
-  border-radius: 50%;
-}
-
-.home-service-scene::before {
-  bottom: 3%;
-  left: 5%;
-  width: clamp(210px, 29vw, 430px);
-  background: linear-gradient(145deg, #fff8, #ffd4ee56 50%, #fa9cda32);
-}
-
-.home-service-scene::after {
-  top: -21%;
-  right: -12%;
-  width: clamp(240px, 35vw, 515px);
-  background: linear-gradient(143deg, #fef5ff91, #b9d9fa78 52%, #98d7e23d);
-}
-
-.home-service-spark {
-  position: absolute;
-  top: 55%;
-  left: 12%;
-  width: 24px;
-  aspect-ratio: 1;
-  background: linear-gradient(#fffe, #fffe) center / 100% 1px no-repeat,
-    linear-gradient(#fffe, #fffe) center / 1px 100% no-repeat;
-}
-
-.home-service-spark-right {
-  inset: auto 12% 14% auto;
-  width: 18px;
-}
-
-.home-service-triangle {
-  position: absolute;
-  top: 29%;
-  left: 19%;
-  width: 29px;
-  aspect-ratio: 1.2;
-  clip-path: polygon(50% 0, 100% 100%, 0 100%, 50% 0, 50% 16%, 14% 91%, 86% 91%, 50% 16%);
-  background: #ffffffe0;
 }
 
 .home-services h2 {
@@ -436,12 +376,6 @@
 
   .home-services {
     padding-inline: 16px;
-  }
-
-  .home-service-triangle {
-    top: 22%;
-    left: 7%;
-    width: 20px;
   }
 
   .home-partners {
