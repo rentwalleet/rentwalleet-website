@@ -7,7 +7,11 @@
     "dev": "node scripts/server.mjs",
     "build": "node scripts/build.mjs",
     "preview": "node scripts/server.mjs dist",
-    "check": "node scripts/check.mjs"
+    "check": "node scripts/check.mjs",
+    "build:walleet": "node scripts/build-pages.mjs walleet",
+    "build:imdaeli": "node scripts/build-pages.mjs imdaeli",
+    "build:sikbujang": "node scripts/build-pages.mjs sikbujang",
+    "check:pages": "node scripts/check-pages.mjs"
   },
   "engines": { "node": ">=20" }
 }
